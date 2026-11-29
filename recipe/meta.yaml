@@ -1,5 +1,5 @@
 {% set name = "darr" %}
-{% set version = "0.6.0" %}
+{% set version = "0.6.4" %}
 
 
 package:
@@ -7,8 +7,8 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: bf2e608bbcf7bfc7835a1066e5e8fed8394abd2be50dad3e6e40d8d171e40c00
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 1231052dd0dd1c429ef69b2bb9fae476411d1d33eef9d253037537276c5f0571
 
 build:
   number: 0
