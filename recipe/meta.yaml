@@ -1,5 +1,6 @@
 {% set name = "darr" %}
 {% set version = "0.6.4" %}
+{% set python_min = "3.12" %}
 
 
 package:
@@ -13,23 +14,25 @@ source:
 build:
   number: 0
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
-    - python >=3.6
+    - python {{ python_min }}
     - pip
-    - setuptools
+    - hatchling >=1.27
   run:
-    - python >=3.6
-    - numpy >=1.12
-    - packaging >=20.0
+    - python >={{ python_min }}
+    - numpy
 
 test:
   requires:
-    - python >=3.6
+    - python {{ python_min }}
+    - pip
   imports:
     - darr
+  commands:
+    - pip check
 
 about:
   home: https://github.com/gbeckers/darr
